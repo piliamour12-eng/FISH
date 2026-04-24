@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Deep Blue Chronicles | Wonders of Sea Organisms</title>
+    <!-- Google Fonts & smooth behavior -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef7ff 0%, #cfe3f0 100%);
+            font-family: 'Inter', sans-serif;
+            color: #023047;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #bcd3e6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0a5c7e;
+            border-radius: 10px;
+        }
+
+        /* header hero */
+        .hero {
+            background: radial-gradient(circle at 10% 30%, #01415e, #001f2b);
+            color: white;
+            padding: 3rem 2rem 5rem 2rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "🌊 🐠 🐙";
+            font-size: 130px;
+            position: absolute;
+            bottom: -30px;
+            right: 10px;
+            opacity: 0.1;
+            pointer-events: none;
+            white-space: pre;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 8px 18px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 300;
+            backdrop-filter: blur(2px);
+        }
+        .wave-icon {
+            font-size: 2rem;
+            margin-top: 1rem;
+            word-spacing: 12px;
+        }
+
+        /* container layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem 2rem;
+        }
+
+        /* intro card */
+        .intro-card {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 2rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 35px -12px rgba(0,30,40,0.2);
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: transform 0.2s ease;
+        }
+        .intro-card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            border-left: 6px solid #0f6b8c;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            color: #024157;
+        }
+        .intro-card p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #1a4c61;
+        }
+
+        /* grid for organisms */
+        .organisms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        /* creature card */
+        .creature-card {
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 12px 28px -8px rgba(0, 32, 64, 0.2);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(72, 187, 210, 0.3);
+        }
+        .creature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -12px #026e8a40;
+            border-color: #49b6d6;
+        }
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 12px;
+        }
+        .card-category {
+            background: #022b38cc;
+            backdrop-filter: blur(4px);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 60px;
+            letter-spacing: 0.5px;
+        }
+        .card-content {
+            padding: 1.5rem 1.2rem 1.5rem 1.2rem;
+            flex: 1;
+        }
+        .card-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #035c7c;
+            font-family: 'Playfair Display', serif;
+        }
+        .scientific {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #54809b;
+            margin-bottom: 0.8rem;
+            border-left: 2px solid #7fc1d4;
+            padding-left: 8px;
+        }
+        .description {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            color: #1e4e64;
+            margin-bottom: 1rem;
+        }
+        .fun-fact {
+            background: #e3f2f7;
+            padding: 0.6rem 0.9rem;
+            border-radius: 24px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #00577a;
+            display: inline-block;
+            margin-top: 8px;
+        }
+        .fun-fact span {
+            font-weight: 700;
+        }
+
+        /* featured section */
+        .featured-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2.5rem 0 1rem 0;
+            text-align: center;
+            color: #023e54;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .featured-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #3498b9;
+            margin: 8px auto 0;
+            border-radius: 4px;
+        }
+
+        /* interactive modal (lightbox details) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0, 20, 30, 0.85);
+            backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+        .modal-card {
+            background: #fefefe;
+            max-width: 550px;
+            width: 85%;
+            border-radius: 48px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 40px 60px rgba(0,0,0,0.4);
+            border: 1px solid #cde5ef;
+            animation: floatUp 0.3s ease;
+        }
+        @keyframes floatUp {
+            from { transform: scale(0.95) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .modal-card h3 {
+            font-size: 2rem;
+            color: #015c7c;
+            margin-bottom: 0.6rem;
+        }
+        .modal-card .modal-sci {
+            font-style: italic;
+            color: #4d7e9b;
+            margin-bottom: 1rem;
+        }
+        .modal-card p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 0.8rem 0;
+        }
+        .close-modal {
+            background: #0c6f8f;
+            border: none;
+            margin-top: 1rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .close-modal:hover {
+            background: #034e69;
+            transform: scale(0.98);
+        }
+
+        /* footer */
+        .footer {
+            background: #021e2a;
+            color: #b9d9ec;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-radius: 2rem 2rem 0 0;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2.2rem; }
+            .container { padding: 0 1rem 2rem 1rem; }
+            .intro-card h2 { font-size: 1.6rem; }
+        }
+
+        button, .creature-card {
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <h1>🌊 Ocean's Living Tapestry</h1>
+    <p>Discover the dazzling diversity of marine life — from microscopic drifters to gentle giants of the deep.</p>
+    <div class="wave-icon">🐟 🐬 🐋 🐡 🐠 🐙 🦑</div>
+</header>
+
+<div class="container">
+    <div class="intro-card">
+        <h2>✧ Realm of Sea Organisms ✧</h2>
+        <p>Covering over 70% of our planet, the ocean holds nearly 80% of all life on Earth. From the sunlit shallows to the abyssal trenches, sea organisms have evolved extraordinary adaptations — bioluminescence, symbiosis, color-changing camouflage, and more. Explore some of the most captivating marine species below, each playing an essential role in our blue planet's health.</p>
+    </div>
+
+    <h2 class="featured-title">✦ Marine Marvels ✦</h2>
+    <div class="organisms-grid" id="creaturesGrid"></div>
+
+    <div class="intro-card" style="margin-top: 1rem;">
+        <h2>🐚 Did you know?</h2>
+        <p>The ocean is home to the largest animal on Earth — the blue whale — and also some of the tiniest, like zooplankton. Many sea organisms are still undiscovered, with scientists estimating that over 90% of marine species are yet to be described. Protecting marine biodiversity ensures healthy oceans for future generations.</p>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>© Deep Blue Chronicles — celebrating the beauty of sea organisms | Every creature tells a story 🌊</p>
+    <p style="margin-top: 8px; font-size:0.7rem;">🐠 Click on any card to view more fascinating details 🐙</p>
+</footer>
+
+<!-- Modal for details -->
+<div id="detailModal" class="modal">
+    <div class="modal-card">
+        <h3 id="modalName">--</h3>
+        <div id="modalScientific" class="modal-sci">--</div>
+        <p id="modalDesc">--</p>
+        <p id="modalExtra" style="font-weight: 500; background:#e2f0f5; padding:10px; border-radius: 28px;">✨</p>
+        <button class="close-modal" id="closeModalBtn">Close</button>
+    </div>
+</div>
+
+<script>
+    // ---------- DATA FOR SEA ORGANISMS (rich & informative) ----------
+    const seaCreatures = [
+        {
+            name: "Clownfish",
+            scientific: "Amphiprioninae",
+            category: "🐠 Ray-finned Fish",
+            description: "Famous for their symbiotic relationship with sea anemones. They are immune to the anemone's sting and receive protection in return for food scraps and cleaning.",
+            funFact: "All clownfish are born male! The dominant individual in a group becomes female and is the largest.",
+            imgLabel: "🎨 Orange & white stripes",
+            detailExtra: "Lives in warm Pacific & Indian Oceans. Known for complex social hierarchy."
+        },
+        {
+            name: "Leafy Seadragon",
+            scientific: "Phycodurus eques",
+            category: "🐉 Syngnathidae",
+            description: "A master of camouflage with leaf-like protrusions that resemble seaweed. Found along southern Australian coasts, they drift with currents to avoid predators.",
+            funFact: "Unlike their seahorse relatives, male seadragons carry eggs on the underside of their tail instead of a brood pouch.",
+            imgLabel: "🌿 Camouflage expert",
+            detailExtra: "They have no teeth and feed on tiny crustaceans & mysid shrimp using a suction tube mouth."
+        },
+        {
+            name: "Bioluminescent Jellyfish",
+            scientific: "Aequorea victoria",
+            category: "💡 Cnidarian",
+            description: "Produces green fluorescent protein (GFP), which revolutionized cell biology. Their ethereal glow comes from a chemical reaction within their bell.",
+            funFact: "Some jellyfish are immortal — Turritopsis dohrnii can revert to juvenile stage after maturity!",
+            imgLabel: "✨ Glowing organism",
+            detailExtra: "Jellyfish have been drifting in oceans for over 500 million years, even before dinosaurs."
+        },
+        {
+            name: "Giant Pacific Octopus",
+            scientific: "Enteroctopus dofleini",
+            category: "🐙 Cephalopod",
+            description: "Highly intelligent, with three hearts and blue blood. Can change color and texture instantly to blend into rocky reefs.",
+            funFact: "They have about 2,400 suction cups, each equipped with chemoreceptors to 'taste' whatever they touch.",
+            imgLabel: "🧠 Smart mimic",
+            detailExtra: "Giant Pacific octopuses live up to 5 years, the longest of any octopus species."
+        },
+        {
+            name: "Manta Ray",
+            scientific: "Mobula birostris",
+            category: "🦈 Elasmobranch",
+            description: "Graceful filter-feeders with the largest brain-to-size ratio of any fish. They leap out of the water, possibly to communicate or rid parasites.",
+            funFact: "Manta rays have unique spot patterns on their belly, like a fingerprint, used for identification.",
+            imgLabel: "🪁 Ocean flyer",
+            detailExtra: "They can grow up to 7 meters (23 feet) wingspan but feed only on tiny plankton."
+        },
+        {
+            name: "Peacock Mantis Shrimp",
+            scientific: "Odontodactylus scyllarus",
+            category: "🦐 Stomatopod",
+            description: "Possesses the most complex visual system known, with 16 types of photoreceptors (humans have 3). Their club-like appendages strike with the speed of a .22 caliber bullet.",
+            funFact: "Its punch is so fast that it creates cavitation bubbles that generate heat and light for a split second!",
+            imgLabel: "🌈 Rainbow smasher",
+            detailExtra: "Bursts of 50 mph underwater — able to break aquarium glass."
+        },
+        {
+            name: "Blue Whale",
+            scientific: "Balaenoptera musculus",
+            category: "🐋 Marine Mammal",
+            description: "Largest animal ever known to exist, weighing up to 200 tons. Their hearts alone weigh as much as a car, and their calls can be heard across hundreds of miles.",
+            funFact: "A blue whale's tongue weighs about 2.7 metric tons — as heavy as an adult elephant!",
+            imgLabel: "🌊 Gentle giant",
+            detailExtra: "Despite their size, they feed almost exclusively on tiny krill, consuming up to 4 tons daily."
+        },
+        {
+            name: "Sea Otter",
+            scientific: "Enhydra lutris",
+            category: "🦦 Mustelid",
+            description: "Keystone species that helps maintain kelp forest health by preying on sea urchins. They use rocks as tools to crack open shellfish.",
+            funFact: "Sea otters hold hands while sleeping to avoid drifting apart. They also have the densest fur of any animal.",
+            imgLabel: "🪨 Tool user",
+            detailExtra: "They eat 25% of their body weight each day to fuel high metabolism."
+        }
+    ];
+
+    // background color gradients & nice emoji mapping for diversity
+    const gradientPresets = [
+        "linear-gradient(125deg, #8bc9db, #56a5c2)",   // clownfish
+        "linear-gradient(125deg, #b0d5aa, #6f9e6b)",   // seadragon
+        "linear-gradient(125deg, #82c9df, #6fc0db)",   // jelly
+        "linear-gradient(125deg, #cd92b0, #ac6c8e)",   // octopus
+        "linear-gradient(125deg, #b3cfdd, #7aafc4)",   // manta
+        "linear-gradient(125deg, #f3c683, #e6ad56)",   // mantis
+        "linear-gradient(125deg, #527f96, #2b5b74)",   // blue whale
+        "linear-gradient(125deg, #b89f7c, #9c7c59)"    // sea otter
+    ];
+
+    // tiny helper to generate consistent unique bg per creature index
+    function getGradientForIndex(idx) {
+        return gradientPresets[idx % gradientPresets.length];
+    }
+
+    const gridContainer = document.getElementById('creaturesGrid');
+
+    function buildCards() {
+        seaCreatures.forEach((creature, idx) => {
+            const card = document.createElement('div');
+            card.className = 'creature-card';
+            // set click event to show modal
+            card.addEventListener('click', () => {
+                openModal(creature);
+            });
+
+            // image-like area using gradient and emoji / text representation (lovely illustrative style)
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'card-img';
+            const gradientStyle = getGradientForIndex(idx);
+            imgDiv.style.background = `${gradientStyle}, url('')`;
+            imgDiv.style.backgroundBlend = 'normal';
+            // add a decorative emoji backdrop and info
+            const categorySpan = document.createElement('div');
+            categorySpan.className = 'card-category';
+            categorySpan.textContent = creature.category;
+            imgDiv.appendChild(categorySpan);
+            
+            // we inject a pseudo decorative text (visual identifier)
+            const emojiDecor = document.createElement('div');
+            emojiDecor.style.position = 'absolute';
+            emojiDecor.style.bottom = '8px';
+            emojiDecor.style.right = '12px';
+            emojiDecor.style.fontSize = '2.4rem';
+            emojiDecor.style.opacity = '0.7';
+            emojiDecor.style.textShadow = '0 2px 4px rgba(0,0,0,0.2)';
+            // choose an expressive emoji from name
+            let symbol = "🐟";
+            if (creature.name.includes("Octopus")) symbol = "🐙";
+            else if (creature.name.includes("Manta")) symbol = "🪼";
+            else if (creature.name.includes("Whale")) symbol = "🐋";
+            else if (creature.name.includes("Seadragon")) symbol = "🐉";
+            else if (creature.name.includes("Jellyfish")) symbol = "🪼";
+            else if (creature.name.includes("Mantis")) symbol = "🦐";
+            else if (creature.name.includes("Otter")) symbol = "🦦";
+            else symbol = "🐠";
+            emojiDecor.textContent = symbol;
+            imgDiv.appendChild(emojiDecor);
+            
+            // content area
+            const cardContent = document.createElement('div');
+            cardContent.className = 'card-content';
+            
+            const nameEl = document.createElement('h3');
+            nameEl.textContent = creature.name;
+            const sciEl = document.createElement('div');
+            sciEl.className = 'scientific';
+            sciEl.textContent = creature.scientific;
+            const descEl = document.createElement('div');
+            descEl.className = 'description';
+            descEl.textContent = creature.description.length > 115 ? creature.description.slice(0, 115) + "…" : creature.description;
+            const factEl = document.createElement('div');
+            factEl.className = 'fun-fact';
+            factEl.innerHTML = `<span>💡 flash fact:</span> ${creature.funFact}`;
+            
+            cardContent.appendChild(nameEl);
+            cardContent.appendChild(sciEl);
+            cardContent.appendChild(descEl);
+            cardContent.appendChild(factEl);
+            
+            card.appendChild(imgDiv);
+            card.appendChild(cardContent);
+            gridContainer.appendChild(card);
+        });
+    }
+
+    // modal logic
+    const modal = document.getElementById('detailModal');
+    const modalName = document.getElementById('modalName');
+    const modalScientific = document.getElementById('modalScientific');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalExtra = document.getElementById('modalExtra');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    function openModal(creature) {
+        modalName.textContent = creature.name;
+        modalScientific.textContent = creature.scientific + " · " + creature.category;
+        modalDesc.textContent = creature.description;
+        // compile extra interesting info + fun fact
+        const extraHtml = `🌟 <strong>Did you know?</strong> ${creature.funFact}<br>📘 <strong>More:</strong> ${creature.detailExtra}`;
+        modalExtra.innerHTML = extraHtml;
+        modal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalHandler() {
+        modal.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    closeBtn.addEventListener('click', closeModalHandler);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModalHandler();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) closeModalHandler();
+    });
+
+    // tiny additional ripple effect: console greeting
+    console.log("🌊 Dive deep into marine life — enjoy the interactive sea organism gallery!");
+    buildCards();
+
+    // little fun bonus: floating waves? not needed but adds interactive hover on cards smooth
+    // add one more decorative style for card-image natural aspect
+    const styleAdd = document.createElement('style');
+    styleAdd.textContent = `
+        .card-img {
+            position: relative;
+            background-size: cover;
+            background-blend-mode: overlay;
+            transition: all 0.2s;
+        }
+        .creature-card:hover .card-img {
+            filter: brightness(1.02) saturate(1.02);
+        }
+        .fun-fact span {
+            margin-right: 4px;
+        }
+    `;
+    document.head.appendChild(styleAdd);
+</script>
+</body>
+</html>
